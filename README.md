@@ -1,58 +1,68 @@
-# Salesforce DX Project
+# Maison Lestrade-Delpont : un CRM Salesforce pour un négociant en vin bordelais
 
-Salesforce DX is a development approach that brings source-driven development, team collaboration, and continuous integration to the Salesforce Platform. Instead of working directly in an org through a web browser, you work with metadata as source files in a local DX project, track changes in version control, and deploy through automated processes.
+Projet portfolio construit de A à Z, du recueil des besoins jusqu'au code, sur Sales Cloud standard dans une Developer Edition.
 
-This project template gets you started with the tools and structure you need to build Salesforce applications using source control, scratch orgs, and the Salesforce CLI.
+Présentation complète du projet sur mon portfolio : [clarelle974.github.io](https://clarelle974.github.io)
 
-## Prerequisites
+> Maison Lestrade-Delpont est une entreprise fictive : un négociant bordelais de 60 salariés, 1 800 clients (cavistes, restaurants, hôtels, épiceries fines) et 4 secteurs en Gironde.
 
-Before you start, make sure you have:
+## Le problème
 
-- **Salesforce CLI** - Download from [developer.salesforce.com/tools/salesforcecli](https://developer.salesforce.com/tools/salesforcecli). See [Install Salesforce CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm) for details.
-- **VS Code with Salesforce Extension Pack** - See [Installation Instructions](https://developer.salesforce.com/docs/platform/sfvscode-extensions/guide/install.html) for details. Includes the Agentforce Vibes extension.
-- **A development org** - Sign up for a free Developer Edition org [here](https://developer.salesforce.com/signup).
-- **Dev Hub enabled** (optional, required to create scratch orgs) - You can enable Dev Hub in your development org under Setup > Dev Hub.  See [Provide Developers Access to Salesforce DX Tools](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_setup_dx_tools.htm).
+- Les visites des commerciaux ne sont pas planifiées : certains clients ne sont pas vus depuis 4 mois.
+- Les commandes sont dictées par téléphone à l'administration des ventes, d'où des erreurs de millésime et de format.
+- Les allocations de la campagne des primeurs sont réparties dans un Excel partagé : volumes promis deux fois, clients fidèles oubliés.
 
-## Project Structure
+## Ce que fait la solution
 
-Your DX project follows this structure:
+| Épopée | Contenu | Outils |
+| --- | --- | --- |
+| Segmentation | Classement A/B/C des clients et fréquence de visite cible | Flow planifié, Apex par lots |
+| Visites et dégustations | Compte rendu guidé, relance automatique des clients intéressés | Screen Flow, Flow déclenché, Apex invocable |
+| Prise de commande | Minimum de commande, contrôle des remises | Trigger Apex, processus d'approbation |
+| Campagne des primeurs | Répartition des allocations selon l'historique d'achat | Classe Apex testée |
+| Ma tournée | Liste des clients à visiter cette semaine | Lightning Web Component |
+| Faux ERP | Envoi des commandes et lecture du stock | API REST Node.js + SQL, Named Credential |
+| Assistant IA | Préparation de visite et résumé du compte rendu | Agentforce |
 
-- **`force-app/main/default/`** - Your metadata source files live in this default package directory. You can configure additional package directories in the `sfdx-project.json` file.
-- **`config/`** - Scratch org definitions and project settings
-- **`scripts/`** - Automation scripts for common tasks
-- **`sfdx-project.json`** - Project manifest that defines package directories, namespace, API version, and other project-level settings
+## Avancement
 
-See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm).
+- [x] Étape 0 : environnement (Developer Edition, Salesforce CLI, GitHub)
+- [ ] Étape 1 : modèle de données et données de démo
+- [ ] Étape 2 : segmentation A/B/C
+- [ ] Étape 3 : visites et dégustations
+- [ ] Étape 4 : prise de commande
+- [ ] Étape 5 : campagne des primeurs
+- [ ] Étape 6 : composant « Ma tournée »
+- [ ] Étape 7 : faux ERP
+- [ ] Étape 8 : assistant Agentforce et déploiement
 
-## Get Started
+## Structure du projet
 
-Ready to start developing? The [Get Started with Salesforce DX](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_get_started_dx.htm) guide walks you through your first project, from creating a scratch org to creating a simple Apex class or LWC to deploying your code to a sandbox.
+Projet Salesforce DX standard :
 
-## Common Salesforce CLI Commands
+- `force-app/main/default/` : les métadonnées (objets, Flows, classes Apex, LWC)
+- `manifest/package.xml` : la liste des métadonnées à récupérer ou déployer
+- `config/` : la configuration des orgs de travail
+- `sfdx-project.json` : la configuration du projet
 
-Here are common CLI commands that you'll use the most:
+## Installer le projet
 
-- `sf org login web`: Authorize an org
-- `sf org open`: Open your org in a browser
-- `sf org create scratch`: Create a scratch org
-- `sf project deploy start`: Deploy metadata to your org
-- `sf project retrieve start`: Retrieve metadata from your org
-- `sf template generate <artifact>`: Scaffold new components, such as Apex classes and triggers, LWC components, Lightning apps, and more
-- `sf apex <command>`: Run Apex tests, run anonymous Apex blocks, and view logs
-- `sf data <command>`: Work with test data
-- `sf alias <command>`: Manage org aliases
-- `sf config <command>`: Configure CLI settings
+Prérequis : [Salesforce CLI](https://developer.salesforce.com/tools/salesforcecli) et VS Code avec le Salesforce Extension Pack.
 
-## Use Agentforce Vibes to Build Lightning Apps
+```bash
+# Se connecter à son org
+sf org login web -a lestrade --set-default
 
-Transform your ideas into custom Lightning apps that extend CRM workflows directly in Lightning Experience. Through natural conversations with Agentforce Vibes, implement custom objects and fields, complex business logic, and dynamic UI components. See [Build a Lightning App Using Agentforce Vibes](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/lexapp-overview.html).
+# Déployer les métadonnées
+sf project deploy start --manifest manifest/package.xml
 
-## Additional Resources
+# Lancer les tests Apex
+sf apex run test --test-level RunLocalTests --result-format human
+```
 
-- [Agentforce Vibes Developer Guide](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/einstein-overview.html)
-- [Salesforce CLI Installation Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/)
-- [Salesforce CLI Plugin Development Guide](https://developer.salesforce.com/docs/platform/salesforce-cli-plugin/guide/conceptual-overview.html)
-- [Salesforce VS Code Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
+## Ressources Salesforce DX
 
+- [Salesforce Extensions for VS Code](https://developer.salesforce.com/tools/vscode/)
+- [Salesforce CLI Setup Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
+- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_intro.htm)
+- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/cli_reference.htm)
